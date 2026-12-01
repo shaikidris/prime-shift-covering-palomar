@@ -17,7 +17,7 @@ project:
     (X, X + X^theta] the theorem assumes the explicit block prime-supply bound
     |P| >= c_0 X^theta / log X; on the dyadic interval (X, 2X] (theta = 1) that
     supply is discharged unconditionally from the prime number theorem. A third
-    declaration proves the sharp in-block upper-bound coefficient
+    declaration proves the explicit in-block upper-bound coefficient
     exp(-gamma)c/(lambda(1-c)) under the quantitative lambda prime-supply
     hypothesis, with an arbitrary positive error in the coefficient.
   authors:
@@ -64,7 +64,7 @@ status:
     The three Theorem 1 declarations selected by comparator.json: the conditional
     short-interval order theorem on (X, X + X^theta] under
     ShortIntervalPrimeSupply theta, and the unconditional dyadic order theorem
-    on (X, 2X], and the sharp in-block partial-cover coefficient under the
+    on (X, 2X], and the explicit in-block partial-cover upper bound under the
     quantitative prime-supply hypothesis.
   sorry_count: 0
   sorry_in_definitions: 0

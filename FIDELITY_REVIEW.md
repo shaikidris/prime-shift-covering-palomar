@@ -12,7 +12,7 @@ and does not re-prove the informal paper.
 | Order and range | `minShiftCover_shortInterval_order` | For fixed `1/2 < θ ≤ 1` and `0 < c < 1`, it gives both bounds at the stated `log X / log log(D/log X)` scale, under `ShortIntervalPrimeSupply θ`. It does not discharge the paper's unconditional `θ > 0.520` input. |
 | Asymptotic quantifiers | Short-interval and dyadic order roots | Constants are chosen before the radius function `D`; for each admissible `D`, the bounds hold eventually in `X`. This is a functionwise eventual threshold, not a uniform threshold over all `D`. |
 | Dyadic case | `minShiftCover_dyadic_order` | Specializes to `Y = X` and discharges the supply condition using PNT. |
-| Quantitative coefficient | `minShiftCover_sharp_fraction` | Requires every fixed positive `lam₀ < lam` to be an eventual lower supply constant; yields each fixed `η > 0` slack above `exp(-γ)c/(lam(1-c))`. It does not assume an asymptotic equality for the prime count. |
+| Quantitative coefficient | `minShiftCover_sharp_fraction` | Requires every fixed positive `lam₀ < lam` to be an eventual lower supply constant; yields each fixed `η > 0` slack above `exp(-γ)c/(lam(1-c))`. It does not assume an asymptotic equality for the prime count. Neither the paper nor this statement claims that the displayed coefficient is optimal. |
 
 The manuscript's Riemann-hypothesis supply implication, unconditional
 short-interval supply input, complete-coverage Theorem 2, and unconditional

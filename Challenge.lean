@@ -117,7 +117,7 @@ theorem minShiftCover_dyadic_order
             (H.card : ℝ) ≤ C₂ * scale) := by
   sorry
 
-/-- **Theorem 1 (sharp partial-cover coefficient).** For `0 < θ ≤ 1`, `0 ≤ c < 1`,
+/-- **Theorem 1 (explicit partial-cover upper bound).** For `0 < θ ≤ 1`, `0 ≤ c < 1`,
 `lam > 0`, and every `η > 0`, assume the block prime count is at least
 `(lam + o(1)) X^θ / log X` in the lower-bound sense: every positive `lam₀ < lam`
 is eventually a valid lower constant. For any radius function `D` with

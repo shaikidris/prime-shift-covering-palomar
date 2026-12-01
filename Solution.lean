@@ -70,7 +70,7 @@ theorem minShiftCover_dyadic_order
             (H.card : ℝ) ≤ C₂ * scale) :=
   minShiftCover_dyadic_order_stable c hc₀ hc₁
 
-/-- The sharp in-block partial-cover coefficient under quantitative prime supply. -/
+/-- The explicit in-block partial-cover upper-bound coefficient under quantitative prime supply. -/
 theorem minShiftCover_sharp_fraction
     (θ c lam η : ℝ) (D : ℝ → ℝ)
     (hθ : 0 < θ) (hθ1 : θ ≤ 1) (hc0 : 0 ≤ c) (hc1 : c < 1)
