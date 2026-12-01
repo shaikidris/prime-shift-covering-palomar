@@ -1,12 +1,10 @@
 # Covering Primes in an Interval by Shifts to Other Primes (Lean 4)
 
-Lean 4 formalization of Theorem 1 of Idris Ali Shaik, *"The minimum number of shifts of size at most $D$ covering a fixed proportion of primes in $(X,X+X^\theta]$ is of order $\log X/\log\log(D/\log X)$"*.
+Lean 4 formalization of Theorem 1 of Idris Ali Shaik, *"The minimum number of shifts of size at most $D$ covering a fixed proportion of primes in $(X,X+X^\theta]$ is of order $\log X/\log\log(D/\log X)$"* ([Zenodo 10.5281/zenodo.24682582](https://doi.org/10.5281/zenodo.24682582), v1.0).
 
 The selected solution builds with no proof placeholders in its theorem
-dependencies and uses the prime number theorem and Mertens' theorems from
-PNT+. The selected roots have been checked for standard Lean axioms. The extracted candidate passed a local sandboxed Linux Comparator and NanoDa
-replay at commit `86d3458`; see `LOCAL_VERIFICATION.md`. The full Palomar
-verifier and independent manuscript-fidelity review remain.
+dependencies, uses the prime number theorem and Mertens' theorems from
+PNT+, and relies only on Lean's three standard axioms (`propext`, `Classical.choice`, `Quot.sound`). On identical Lean sources (`4e0c2df`), hosted `palomar-standard-v1` mechanical verification (Lean, NanoDa, Con-Ron) and Verso Challenge rendering passed in [GitHub Actions run 46592373481](https://github.com/shaikidris/prime-shift-covering-palomar/actions/runs/46592373481). Independent human review remains pending.
 
 ## Selected Declarations (`comparator.json`)
 

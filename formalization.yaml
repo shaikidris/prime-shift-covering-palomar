@@ -35,11 +35,12 @@ sources:
       - name: Idris Ali Shaik
         orcid: 0009-0009-9699-9712
     type: paper
+    id: https://doi.org/10.5281/zenodo.24682582
     relationship: formalizes
     author_endorsement: participated
     note: >-
-      Theorem 1, equation (1.1), of the manuscript at commit
-      166b98a838bf548afd9bdbff566603af450bfd3c. Theorem 2 (complete
+      Theorem 1, equation (1.1), of Zenodo version 1.0 (manuscript source commit
+      166b98a838bf548afd9bdbff566603af450bfd3c). Theorem 2 (complete
       block coverage under Dirichlet GRH) and the unconditional complete-cover corollary for fixed theta > 17/30
       are outside the selected Comparator surface.
   - title: Prime difference champions
@@ -87,14 +88,15 @@ automation:
     AI-assisted Lean 4 formalization; the author takes responsibility for
     the formalization and metadata. Challenge contains three
     deliberate theorem holes; the selected stable Lean solution uses PNT+ and
-    has only the three standard Lean axioms. A local Linux sandboxed Comparator
-    and NanoDa replay passed at candidate commit 86d3458; the complete Palomar
-    verification workflow remains to be run.
+    relies only on Lean's three standard axioms (propext, Classical.choice,
+    Quot.sound).
 review:
-  status: Local sandboxed Lean and NanoDa replay passed on candidate commit 86d3458; full Palomar workflow not yet run.
+  status: Hosted palomar-standard-v1 verification and Challenge render passed on the identical Lean sources (4e0c2df, GitHub Actions run 46592373481); independent human review pending.
   notes: >-
-    Strict-cone extraction of the selected Theorem 1 proofs; checks on the
-    extracted snapshot and independent manuscript-fidelity review remain.
+    Strict-cone extraction of the selected Theorem 1 proofs. Mechanical
+    verification (Lean, NanoDa, Con-Ron), Verso Challenge rendering, and an
+    independent agent statement-fidelity check passed with no discrepancies;
+    independent human review remains pending.
   reviewers: []
 fidelity:
   divergences: >-
