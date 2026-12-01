@@ -1,0 +1,42 @@
+name: Renderer manifest guard
+on:
+  workflow_dispatch:
+  workflow_call:
+  pull_request:
+  push:
+permissions:
+  contents: read
+jobs:
+  guard:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: candidate
+      - uses: actions/checkout@v4
+        with:
+          repository: PalomarRegistry/PalomarSubmission
+          ref: 351a8fde2398f75215fc3e4ada37061d0ef4f151
+          path: renderer
+      - uses: actions/checkout@v4
+        with:
+          repository: leanprover/verso
+          ref: 304b8561790c50222551c937ce02928df0d5b445
+          path: verso
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: python -m pip install PyYAML==6.0.3
+      - name: Run pinned renderer manifest merge
+        env:
+          EXPECTED_SOURCE: ${{ github.sha }}
+        run: >-
+          python candidate/scripts/check_renderer_manifest.py
+          --source candidate --source-commit "$EXPECTED_SOURCE"
+          --renderer renderer --verso verso
+          --receipt "$RUNNER_TEMP/renderer-guard.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: renderer-guard-receipt
+          path: ${{ runner.temp }}/renderer-guard.json
+          if-no-files-found: error
