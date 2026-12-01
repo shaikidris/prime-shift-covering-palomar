@@ -4,7 +4,8 @@ project:
     The minimum number of shifts of size at most D covering a fixed proportion
     of primes in (X,X+X^\theta] is of order log X / log log(D / log X)
   description: >-
-    For 1/2 < theta <= 1, 0 < c < 1, and any shift radius D(X) <= X^theta with
+    Under the explicit short-interval prime-supply hypothesis, for
+    1/2 < theta <= 1, 0 < c < 1, and shift radius D(X) <= X^theta with
     D(X) / log X tending to infinity, the minimum cardinality of a finite set
     of nonzero signed integer shifts |h| <= D(X) sending at least c |P| primes
     p in I = (X, X + X^theta] to primes p + h has exact order
@@ -71,9 +72,13 @@ status:
 automation:
   methods:
     - method: agent
-      models: [Gemini, OpenAI Codex]
+      models: [Gemini]
       framework: Antigravity
-      tool_setup: Local Lean 4 formalization, Lake builds, and transitive axiom audits.
+      tool_setup: Local Lean 4 formalization and proof development.
+    - method: agent
+      models: [GPT-6]
+      framework: Codex
+      tool_setup: Local Lean development, extraction, builds, and axiom audits.
   notes: >-
     AI-assisted Lean 4 formalization; the author takes responsibility for
     the formalization and metadata. Challenge contains three
@@ -82,7 +87,7 @@ automation:
     and NanoDa replay passed at candidate commit 86d3458; the complete Palomar
     verification workflow remains to be run.
 review:
-  status: Local development in progress; mechanical rehearsal not yet run.
+  status: Local sandboxed Lean and NanoDa replay passed on candidate commit 86d3458; full Palomar workflow not yet run.
   notes: >-
     Strict-cone extraction of the selected Theorem 1 proofs; checks on the
     extracted snapshot and independent manuscript-fidelity review remain.

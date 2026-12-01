@@ -6,7 +6,7 @@ public import PNTSharpBudgetLimit
 /-!
 # Solution surface for prime-shift covering in short and dyadic intervals
 
-Supplies the two Theorem 1 declarations selected by `comparator.json` with identical statement
+Supplies the three Theorem 1 declarations selected by `comparator.json` with identical statement
 types to `Challenge.lean`, reducing them to the checked stable proof assembly.
 -/
 
