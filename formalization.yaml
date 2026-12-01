@@ -40,8 +40,8 @@ sources:
     note: >-
       Theorem 1, equation (1.1), of the manuscript at commit
       166b98a838bf548afd9bdbff566603af450bfd3c. Theorem 2 (complete
-      block coverage under Dirichlet GRH) and the unconditional dyadic
-      Thorner-Zaman corollary are outside the selected Comparator surface.
+      block coverage under Dirichlet GRH) and the unconditional complete-cover corollary for fixed theta > 17/30
+      are outside the selected Comparator surface.
   - title: Prime difference champions
     authors: [S. Funkhouser, D. A. Goldston, D. Sengupta, J. Sengupta]
     type: paper
