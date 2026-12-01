@@ -62,3 +62,12 @@ configuration retained the hashes listed above. The updated logs are retained
 in `~/palomar/prime-shifts-theorem1-fb9f512-build.log` and
 `~/palomar/prime-shifts-theorem1-fb9f512-comparator.log` on the VM.
 This selective local preflight does not constitute the full verifier workflow.
+
+## Full-workflow host capacity
+
+The current verifier's capacity diagnostic was run on the local VM on
+2026-12-01. It returned `provider.host_below_profile`: the VM is `aarch64`,
+while the published standard profile requires `x86_64`. The profile also
+requires at least 20 GiB free workspace; the VM had about 4.3 GiB free. The
+local ARM64 replay above remains evidence for its exact snapshot, but it is
+not a full-profile verifier run.

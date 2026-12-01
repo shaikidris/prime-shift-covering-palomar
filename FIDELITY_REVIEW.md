@@ -21,3 +21,9 @@ still check the full mathematical fidelity, proof dependencies, endpoint
 conventions, and whether the functionwise quantifiers match the intended paper
 claim. The previous Linux replay applies to candidate commit `86d3458`; any
 new final source snapshot must receive its own release verification.
+
+Two targeted definition checks are formalized in
+`audit/DefinitionFidelity.lean`: for all real endpoints the finite source set
+is exactly the primes in the intended half-open interval, and in-block coverage
+is contained in coverage allowing external targets. Both proofs were checked
+with only standard Lean axioms. They do not resolve the independent review.
