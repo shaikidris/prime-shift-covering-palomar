@@ -1,0 +1,40 @@
+name: Guarded Palomar full rehearsal
+on:
+  workflow_dispatch:
+    inputs:
+      execution_profile:
+        description: Approved Palomar execution profile with an available runner
+        required: true
+        type: choice
+        options:
+          - palomar-namespace-16x32-v1
+          - palomar-namespace-32x64-v1
+          - palomar-aws-r7i-16xlarge-v1
+permissions:
+  contents: read
+jobs:
+  manifest_guard:
+    uses: ./.github/workflows/renderer-guard.yml
+  request_identity:
+    runs-on: ubuntu-latest
+    outputs:
+      request_id: ${{ steps.id.outputs.request_id }}
+    steps:
+      - id: id
+        env:
+          RUN_ID: ${{ github.run_id }}
+          RUN_ATTEMPT: ${{ github.run_attempt }}
+        run: |
+          request_id=$(printf '%s:%s' "$RUN_ID" "$RUN_ATTEMPT" | sha256sum | cut -c1-12)
+          echo "request_id=$request_id" >> "$GITHUB_OUTPUT"
+  full_verification:
+    needs: [manifest_guard, request_identity]
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@351a8fde2398f75215fc3e4ada37061d0ef4f151
+    with:
+      repository: ${{ github.repository }}
+      commit: ${{ github.sha }}
+      pipeline_commit: 351a8fde2398f75215fc3e4ada37061d0ef4f151
+      request_id: ${{ needs.request_identity.outputs.request_id }}
+      mode: full
+      execution_profile: ${{ inputs.execution_profile }}
+      options: '{"comparator_config_path":"comparator.json","authorization_relationship":"I am a responsible author or maintainer"}'
