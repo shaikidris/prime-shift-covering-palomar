@@ -85,3 +85,28 @@ The later candidate commit `10c8a7d` leaves Challenge, Solution, Comparator,
 manifest, Lakefile and toolchain byte-identical to `fb9f512` and adds the
 separate fidelity-audit file. This focused check does not reproduce the full
 verifier's protected Challenge compilation or its complete workflow.
+
+## Separately compiled Challenge diagnostic
+
+On 2026-12-01, the `fb9f512` Challenge source was compiled directly with Lean
+`4.35.0` inside the local Linux bubblewrap sandbox. Its `LEAN_PATH` contained
+only the pinned Lean toolchain and build directories for Mathlib and its pinned
+supporting packages; PNT+ and candidate Solution paths were not on that search
+path. The sandbox hid the host home directory and had no network namespace
+access. The resulting Challenge `.olean` SHA-256 was
+`6e73f10a13621af40c2e9b81d353944099b7ce8067eee530ab29a50729e66428`.
+
+That separately compiled Challenge was exported in a second sandbox with the
+same trusted-only search path. Its export SHA-256 was
+`9dba3b7e667a709e166e67aa0a894a9ed5c5cb4281ad02e794538b66fec5df36`.
+Sandboxed `lake comparator --challenge-from-export` compared that export with
+a freshly exported `fb9f512` Solution and reported acceptance by both NanoDa
+and Lean. Its log SHA-256 was
+`94459e9e6019c97ffe0c601edf3d3a02f89625e06cbc1be0d26e9accf2c37b66`;
+the log and Challenge artifacts remain under `~/palomar` on the local VM.
+
+Comparator's `--challenge-from-export` does not itself establish that an
+export came from a particular source; the source-to-export link above relies on
+this locally controlled compilation and recorded hashes. This is not the
+current Palomar verifier's protected-build workflow and does not replace its
+full-profile replay or an independent mathematical fidelity review.
