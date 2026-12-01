@@ -80,6 +80,10 @@ automation:
       framework: Codex
       tool_setup: Local Lean development, extraction, builds, and axiom audits.
   notes: >-
+    At extraction the authoritative substantive source was the local
+    prime-siblings-palomar research repository at
+    cef4e1956c0148696f8deb06e61a4174054a40de. This repository contains the
+    adapted proof, rather than being a thin wrapper.
     AI-assisted Lean 4 formalization; the author takes responsibility for
     the formalization and metadata. Challenge contains three
     deliberate theorem holes; the selected stable Lean solution uses PNT+ and
