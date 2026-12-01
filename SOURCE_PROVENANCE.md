@@ -1,6 +1,6 @@
 # Source and dependency provenance
 
-| Role | Repository or source | Commit |
+| Role | Repository | Commit |
 | --- | --- | --- |
 | Informal manuscript | Local `prime-siblings` manuscript, Theorem 1 | `166b98a838bf548afd9bdbff566603af450bfd3c` |
 | Extracted proof development | Local `prime-siblings-palomar` research repository | `cef4e1956c0148696f8deb06e61a4174054a40de` |
