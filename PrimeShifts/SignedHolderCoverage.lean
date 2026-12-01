@@ -225,7 +225,7 @@ theorem coverage_forces_singular_sum (θ c : ℝ) (hθ : 0 < θ) (hc : 0 < c)
       (16392 / θ^2) * ∑ h ∈ H, singularFactor h.natAbs := by
     field_simp
 
-  rw [← hh2] 
+  rw [← hh2]
   have hh' : c * (c₀ * (X^θ / Real.log X)) * ((Real.log X)^2 / X^θ) =
       c * c₀ * Real.log X := by nlinarith [hh]
   linarith
