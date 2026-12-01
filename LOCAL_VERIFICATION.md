@@ -37,3 +37,28 @@ This is a local ARM64 replay with the checkers bundled with Lean, not a
 Palomar service verification or a replay of its exact pinned workflow. The
 independent manuscript-fidelity review, complete verifier preflight, final
 source-snapshot audit, and handoff package remain.
+
+## Updated candidate replay
+
+On 2026-12-01, candidate commit `fb9f512` was checked separately. Its Git
+archive SHA-256 was
+`288feea5612f096055727f958c6a1bf3346f87b9fde7b6859f6744582e883362`.
+The metadata, Comparator-configuration, and source-format validation functions
+from Palomar verifier revision `351a8fde2398f75215fc3e4ada37061d0ef4f151`
+accepted it; the source scan found zero issues among 69 files. Lean's own
+`--deps-json` parser confirmed all 69 source headers are modules.
+
+The Linux build and sandboxed Comparator replay with bundled NanoDa and Lean
+both passed for that snapshot. `Solution.lean` SHA-256 was
+`0bffce33660f0782b6e0b22f2788692f3373e2e0d4dc88bb22fd91a482e8c91a`;
+`formalization.yaml` was
+`8455b0fd6dd2adb985b54b80c82300864d2ad741bb3a506a5388165faa1f6319`;
+the build log was
+`701e3058e8b3750e7e4b743c2dd7d86fec19bfccef6cab4a82db1c3fe50dd188`;
+and the Comparator log was
+`852640d6b732e0b96713ea77aa181c362144e59f8177a14af707d7ac811f6836`.
+The candidate's Challenge, Comparator config, manifest, and temporary NanoDa
+configuration retained the hashes listed above. The updated logs are retained
+in `~/palomar/prime-shifts-theorem1-fb9f512-build.log` and
+`~/palomar/prime-shifts-theorem1-fb9f512-comparator.log` on the VM.
+This selective local preflight does not constitute the full verifier workflow.
