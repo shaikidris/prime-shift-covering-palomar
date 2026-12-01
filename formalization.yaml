@@ -1,0 +1,97 @@
+version: v0.4
+project:
+  name: >-
+    The minimum number of shifts of size at most D covering a fixed proportion
+    of primes in (X,X+X^\theta] is of order log X / log log(D / log X)
+  description: >-
+    For 1/2 < theta <= 1, 0 < c < 1, and any shift radius D(X) <= X^theta with
+    D(X) / log X tending to infinity, the minimum cardinality of a finite set
+    of nonzero signed integer shifts |h| <= D(X) sending at least c |P| primes
+    p in I = (X, X + X^theta] to primes p + h has exact order
+    log X / log(log(D(X) / log X)). The lower bound holds even when external
+    prime targets p + h are allowed, via Mathlib's Selberg lambda-squared sieve
+    and Holder moment bounds on the singular-series factor F(|h|). The upper
+    bound constructs shifts with prime targets inside I via primorial residue
+    binning and a finite greedy covering argument. On short intervals
+    (X, X + X^theta] the theorem assumes the explicit block prime-supply bound
+    |P| >= c_0 X^theta / log X; on the dyadic interval (X, 2X] (theta = 1) that
+    supply is discharged unconditionally from the prime number theorem. A third
+    declaration proves the sharp in-block upper-bound coefficient
+    exp(-gamma)c/(lambda(1-c)) under the quantitative lambda prime-supply
+    hypothesis, with an arbitrary positive error in the coefficient.
+  authors:
+    - name: Idris Ali Shaik
+      orcid: 0009-0009-9699-9712
+  responsible_maintainers:
+    - name: Idris Ali Shaik
+      orcid: 0009-0009-9699-9712
+  license: Apache-2.0
+sources:
+  - title: >-
+      The minimum number of shifts of size at most D covering a fixed
+      proportion of primes in (X,X+X^\theta] is of order log X/\log\log(D/\log X)
+    authors:
+      - name: Idris Ali Shaik
+        orcid: 0009-0009-9699-9712
+    type: paper
+    relationship: formalizes
+    author_endorsement: participated
+    note: >-
+      Theorem 1, equation (1.1), of the manuscript at commit
+      166b98a838bf548afd9bdbff566603af450bfd3c. Theorem 2 (complete
+      block coverage under Dirichlet GRH) and the unconditional dyadic
+      Thorner-Zaman corollary are outside the selected Comparator surface.
+  - title: Prime difference champions
+    authors: [S. Funkhouser, D. A. Goldston, D. Sengupta, J. Sengupta]
+    type: paper
+    id: https://doi.org/10.1007/978-3-030-55857-4_9
+    location: Discrete Mathematics and Applications, Springer Optimization and Its Applications 165 (2020), 207-236
+    relationship: background
+    note: Primorial residue-class pair counting for frequent prime differences.
+  - title: On the additive completion of primes
+    authors: [I. Z. Ruzsa]
+    type: paper
+    id: https://doi.org/10.4064/aa-86-3-269-275
+    location: Acta Arithmetica 86 (1998), 269-275
+    relationship: background
+    note: Background on covering a fixed proportion of integers by prime translates.
+classification:
+  arxiv: [math.NT]
+  msc2020: ["11N05", "11B13", "11P32"]
+status:
+  scope: >-
+    The three Theorem 1 declarations selected by comparator.json: the conditional
+    short-interval order theorem on (X, X + X^theta] under
+    ShortIntervalPrimeSupply theta, and the unconditional dyadic order theorem
+    on (X, 2X], and the sharp in-block partial-cover coefficient under the
+    quantitative prime-supply hypothesis.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+automation:
+  methods:
+    - method: agent
+      models: [Gemini, OpenAI Codex]
+      framework: Antigravity
+      tool_setup: Local Lean 4 formalization, Lake builds, and transitive axiom audits.
+  notes: >-
+    AI-assisted Lean 4 formalization; the author takes responsibility for
+    the formalization and metadata. Challenge contains three
+    deliberate theorem holes; the selected stable Lean solution uses PNT+ and
+    has only the three standard Lean axioms. Sandboxed Comparator and release
+    replay remain to be run.
+review:
+  status: Local development in progress; mechanical rehearsal not yet run.
+  notes: >-
+    Strict-cone extraction of the selected Theorem 1 proofs; checks on the
+    extracted snapshot and independent manuscript-fidelity review remain.
+  reviewers: []
+fidelity:
+  divergences: >-
+    Instead of Gorodetsky's fundamental-lemma variance paper, the shifted
+    prime-pair upper bound in the proof of the lower bound is proved directly
+    from Mathlib's Selberg lambda-squared upper-bound sieve. Short-interval
+    prime-supply inputs below theta = 1 (Baker-Harman-Pintz and Li) are
+    represented explicitly via ShortIntervalPrimeSupply theta, while the
+    dyadic case theta = 1 on (X, 2X] is proved unconditionally. Theorem 2 is
+    not selected in this entry.

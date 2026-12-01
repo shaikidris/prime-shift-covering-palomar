@@ -1,0 +1,11 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "PrimeShifts.minShiftCover_shortInterval_order",
+    "PrimeShifts.minShiftCover_dyadic_order",
+    "PrimeShifts.minShiftCover_sharp_fraction"
+  ],
+  "definition_names": [],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}
