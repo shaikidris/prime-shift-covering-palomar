@@ -71,3 +71,17 @@ while the published standard profile requires `x86_64`. The profile also
 requires at least 20 GiB free workspace; the VM had about 4.3 GiB free. The
 local ARM64 replay above remains evidence for its exact snapshot, but it is
 not a full-profile verifier run.
+
+## Challenge source audit
+
+On 2026-12-01, Palomar verifier revision
+`351a8fde2398f75215fc3e4ada37061d0ef4f151`'s
+`audit_challenge_sources` function was run locally against the sources reported
+by Lean `--src-deps` for the `fb9f512` Linux snapshot. After deduplication, it
+reported six source paths, Mathlib as an allowlisted dependency, high trust,
+and no untrusted sources. The six are Lean's `Init` and five Mathlib sources;
+the verifier checked the Mathlib source files against their pinned Git objects.
+The later candidate commit `10c8a7d` leaves Challenge, Solution, Comparator,
+manifest, Lakefile and toolchain byte-identical to `fb9f512` and adds the
+separate fidelity-audit file. This focused check does not reproduce the full
+verifier's protected Challenge compilation or its complete workflow.
