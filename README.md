@@ -4,8 +4,9 @@ Lean 4 formalization of Theorem 1 of Idris Ali Shaik, *"The minimum number of sh
 
 The selected solution builds with no proof placeholders in its theorem
 dependencies and uses the prime number theorem and Mertens' theorems from
-PNT+. The selected roots have been checked for standard Lean axioms. This extracted module-system candidate requires fresh sandboxed Comparator,
-independent-kernel, provenance, and manuscript-fidelity checks on its own snapshot.
+PNT+. The selected roots have been checked for standard Lean axioms. The extracted candidate passed a local sandboxed Linux Comparator and NanoDa
+replay at commit `86d3458`; see `LOCAL_VERIFICATION.md`. The full Palomar
+verifier and independent manuscript-fidelity review remain.
 
 ## Selected Declarations (`comparator.json`)
 

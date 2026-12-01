@@ -78,8 +78,9 @@ automation:
     AI-assisted Lean 4 formalization; the author takes responsibility for
     the formalization and metadata. Challenge contains three
     deliberate theorem holes; the selected stable Lean solution uses PNT+ and
-    has only the three standard Lean axioms. Sandboxed Comparator and release
-    replay remain to be run.
+    has only the three standard Lean axioms. A local Linux sandboxed Comparator
+    and NanoDa replay passed at candidate commit 86d3458; the complete Palomar
+    verification workflow remains to be run.
 review:
   status: Local development in progress; mechanical rehearsal not yet run.
   notes: >-
